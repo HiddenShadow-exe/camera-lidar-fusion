@@ -16,7 +16,7 @@ maximum per box -> Hausdorff distance), the stage-4 scores (exact / tol / graded
 Only boxes that exist for ALL compared methods are used (same samples everywhere).
 
     python s9_compare_methods.py --work work_virt --pred work_virt/stage6/pred_cv_graded.npz
-Outputs in <work>/stage9<tag>/:  figure_methods_compact.png / .pdf (the paper figure), parts/*.png (the same panels one by one, large),
+Outputs in <work>/stage9<tag>/:  figure_methods_compact.png / .pdf / .svg (the paper figure), comparison_table.tex (summary table for LaTeX), parts/*.png (the same panels one by one, large),
     diag_per_box.png (box x method heat map), comparison_summary.csv, comparison_per_box.csv, FIGURE_CAPTION.txt
 """
 import argparse
@@ -37,17 +37,21 @@ from s8_tolerance_breakdown import cells, choices_for, pack
 from shiftgrid import ShiftGrid, envelope_half
 from visualize_scene import regen_points
 
-LEVEL_TXT = ["Exact", "≤ 1 voxel\n(face)", "≤ 1 voxel\n(face + edge)", "≤ 1 voxel\n(face + edge + vertex)"]
+LEVEL_TXT = ["Exact\nsame voxel", "+ Face\n6-neighbour", "+ Edge\n18-neighbour", "+ Vertex\n26-neighbour"]
+# figure palette (shared with the paper figures); classes: exact / shares a face / an edge / a vertex / > 1 voxel
+FIG_CLASS_COLORS = ["#0F7266", "#6FA9A2", "#AFCFCA", "#E9CF8F", "#A34230"]
+FIG_CLASS_TEXT = ["#FFFFFF", "#23262B", "#23262B", "#23262B", "#FFFFFF"]
+FIG_CLASSES = ["exact voxel", "shares a face", "shares an edge", "shares a vertex", "> 1 voxel"]
 LEVEL_SHORT = ["exact", "+face", "+face+edge", "+face+edge+vertex"]
 CAP_CM = 30.0                                  # distance used when one of the two cell sets is empty
 
 STYLE = {                                      # key -> (display name, tick label, colour, hatch)
-    "ours": ("CV + learned face shifts (ours)", "CV + learned\nshifts (ours)", "#1f77b4", None),
-    "pointnet": ("PointNet OBB", "PointNet\nOBB", "#ff7f0e", None),
-    "cv": ("Traditional CV", "Traditional\nCV", "#8c8c8c", None),
-    "manual": ("Manual label", "Manual\nlabel", "#2ca02c", None),
-    "const": ("Best constant shift", "Best constant\nshift", "#9467bd", None),
-    "ceiling": ("Best shift in grid (uses GT)", "Best shift\n(uses GT)", "#d9d9d9", "///"),
+    "ours": ("ShiftFit (ours)", "ShiftFit\n(ours)", "#0F7266", None),
+    "pointnet": ("PointNet OBB", "PointNet\nOBB", "#D29A35", None),
+    "cv": ("Top-slice fit", "Top-slice\nfit", "#A34230", None),
+    "manual": ("Hand label", "Hand\nlabel", "#8A6CA6", None),
+    "const": ("Constant shift", "Constant\nshift", "#6E8FA6", None),
+    "ceiling": ("Oracle shift (uses GT)", "Oracle shift\n(uses GT)", "#DCD6CC", "///"),
 }
 
 
@@ -267,7 +271,11 @@ def main():
 
     # ---- figures -------------------------------------------------------------------------------------------------------
     step("4/4 figures")
-    plt.rcParams.update({"font.size": 9, "axes.titlesize": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.titleweight": "bold"})
+    plt.rcParams.update({"svg.fonttype": "none", "pdf.fonttype": 42, "ps.fonttype": 42,            # text stays text (selectable / editable) in svg and pdf
+                         "font.size": 10, "axes.titlesize": 11.5, "axes.labelsize": 12, "xtick.labelsize": 10.5, "ytick.labelsize": 10.5,
+                         "axes.spines.top": False, "axes.spines.right": False, "axes.titleweight": "bold", "font.family": "sans-serif",
+                         "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"], "axes.edgecolor": "#6B665E", "axes.labelcolor": "#23262B",
+                         "xtick.color": "#23262B", "ytick.color": "#23262B"})
     col = lambda k: STYLE[k][2]
     tick = lambda k: STYLE[k][1]
 
@@ -275,37 +283,44 @@ def main():
         if STYLE[k][3]:
             rect.set_hatch(STYLE[k][3]); rect.set_edgecolor("#9a9a9a"); rect.set_linewidth(.6)
 
-    def p_f1(ax, small=False):
-        w = 0.82 / len(order)
+    def titled(ax, letter, title):
+        ax.set_title((f"({letter})  " if letter else "") + title, loc="left")
+
+    def p_f1(ax, letter="a", legend=True):
+        w = 0.84 / len(order)
+        top = 0
         for j, k in enumerate(order):
             xs = np.arange(4) + (j - (len(order) - 1) / 2) * w
             v = np.array([agg[k]["prf"][lv][2] for lv in range(4)]) * 100
             lo = v - np.array([agg[k]["ci"][lv][1] for lv in range(4)]) * 100
             hi = np.array([agg[k]["ci"][lv][2] for lv in range(4)]) * 100 - v
-            bars = ax.bar(xs, v, w, color=col(k), label=name(k), yerr=np.vstack([np.nan_to_num(lo), np.nan_to_num(hi)]),
-                          error_kw=dict(lw=.8, capsize=1.5, ecolor="#333"))
+            bars = ax.bar(xs, v, w * 0.92, color=col(k), label=name(k), yerr=np.vstack([np.nan_to_num(lo), np.nan_to_num(hi)]),
+                          error_kw=dict(lw=.9, capsize=1.8, ecolor="#23262B"))
             for r in bars:
                 bars_style(r, k)
-            for x_, v_ in zip(xs, v):
-                ax.text(x_, 1.5, f"{v_:.0f}", ha="center", va="bottom", fontsize=6.5 if small else 7.5, color="white" if STYLE[k][3] is None else "#333", fontweight="bold")
-        ax.set_xticks(range(4)); ax.set_xticklabels(LEVEL_TXT, fontsize=8)
-        ax.set_ylim(0, 124); ax.set_yticks(range(0, 101, 20)); ax.set_ylabel("F1 of the completed voxels (%)")
-        ax.set_title("F1 by tolerance level")
+            for x_, v_, h_ in zip(xs, v, np.nan_to_num(hi)):
+                ax.text(x_, v_ + h_ + 1.2, f"{v_:.1f}", ha="center", va="bottom", rotation=90, fontsize=10.5, color="#23262B")
+                top = max(top, v_ + h_)
+        ax.set_xticks(range(4)); ax.set_xticklabels(LEVEL_TXT, fontsize=10.5)
+        ax.set_ylim(0, max(122, top + 24)); ax.set_yticks(range(0, 101, 20)); ax.set_ylabel("F1 of the completed voxels (%)")
+        titled(ax, letter, "F1 by tolerance level")
         ax.grid(axis="y", alpha=.3)
-        ax.legend(fontsize=7, loc="upper center", frameon=False, ncol=3, columnspacing=1.0, handlelength=1.4)
+        if legend:
+            ax.legend(fontsize=9.5, loc="upper left", frameon=False, ncol=1, handlelength=1.3, borderaxespad=0.2, labelspacing=0.35)
 
-    def p_stack(ax, side, title):
+    def p_stack(ax, side, title, letter):
         fr = np.array([agg[k][side] / max(agg[k][side].sum(), 1) * 100 for k in order])
         bottom = np.zeros(len(order))
         xs = np.arange(len(order))
         for c in range(5):
-            bars = ax.bar(xs, fr[:, c], 0.65, bottom=bottom, color=CLASS_COLORS[c], edgecolor="white", lw=.6)
+            ax.bar(xs, fr[:, c], 0.72, bottom=bottom, color=FIG_CLASS_COLORS[c], edgecolor="white", lw=.8)
             for xi, (bt, h) in enumerate(zip(bottom, fr[:, c])):
-                if h >= 5:
-                    ax.text(xi, bt + h / 2, f"{h:.0f}", ha="center", va="center", fontsize=7.5)
+                if h >= 3.8:
+                    ax.text(xi, bt + h / 2, f"{h:.1f}", ha="center", va="center", fontsize=10, color=FIG_CLASS_TEXT[c], fontweight="bold")
             bottom += fr[:, c]
-        ax.set_xticks(xs); ax.set_xticklabels([tick(k) for k in order], fontsize=7.5)
-        ax.set_ylim(0, 100); ax.set_ylabel("% of cells"); ax.set_title(title)
+        ax.set_xticks(xs); ax.set_xticklabels([tick(k) for k in order], fontsize=10.5)
+        ax.set_ylim(0, 100); ax.set_ylabel("share of cells (%)")
+        titled(ax, letter, title)
 
     def p_box(ax, vals, title, ylabel, kfmt="{:.0f}", ylim=None, hlines=(), annotate="max"):
         data = [vals[k] for k in order]
@@ -327,50 +342,80 @@ def main():
         if ylim:
             ax.set_ylim(*ylim)
 
-    def p_table(ax):
+    def p_table(ax, letter="d"):
         ax.axis("off")
-        head = ["method", "F1\nexact", "F1\n≤1 voxel", "chamfer\n(cm)", "Hausdorff\nmed / max\n(cm)", "IoU with\nlabel"]
+        head = ["method", "F1 exact\n(%)", "F1 ≤ 1 voxel\n(%)", "chamfer (cm)\nmean ± sd", "Hausdorff (cm)\nmedian / max", "IoU with label (%)\nmean ± sd"]
         cell = []
         for k in order:
             g = agg[k]
-            cell.append([name(k).replace(" (uses GT)", "\n(uses GT)").replace(" (ours)", "\n(ours)"), f"{g['prf'][0][2] * 100:.0f}", f"{g['prf'][3][2] * 100:.0f}", f"{g['chamfer'].mean():.1f}",
-                         f"{np.median(g['hausdorff']):.0f} / {g['hausdorff'].max():.0f}", "—" if k == "manual" else f"{g['iou_manual'].mean():.2f}"])
-        t = ax.table(cellText=cell, colLabels=head, cellLoc="center", colWidths=[.36, .11, .12, .11, .17, .13], bbox=[0, 0.05, 1, 0.80])
-        t.auto_set_font_size(False); t.set_fontsize(7)
+            cell.append([name(k), f"{g['prf'][0][2] * 100:.1f}", f"{g['prf'][3][2] * 100:.1f}", f"{g['chamfer'].mean():.1f} ± {g['chamfer'].std(ddof=1):.1f}",
+                         f"{np.median(g['hausdorff']):.1f} / {g['hausdorff'].max():.1f}",
+                         "—" if k == "manual" else f"{g['iou_manual'].mean() * 100:.1f} ± {g['iou_manual'].std(ddof=1) * 100:.1f}"])
+        t = ax.table(cellText=cell, colLabels=head, cellLoc="center", colWidths=[.25, .11, .13, .16, .17, .18], bbox=[0, 0.0, 1, 0.86])
+        t.auto_set_font_size(False); t.set_fontsize(9.5)
         for (r, c), cl in t.get_celld().items():
-            cl.set_linewidth(.4)
+            cl.set_linewidth(.5); cl.set_edgecolor("#D8D0C2")
             if r == 0:
-                cl.set_facecolor("#eeeeee"); cl.set_text_props(fontweight="bold")
+                cl.set_facecolor("#F2EEE7"); cl.set_text_props(fontweight="bold", fontsize=9)
             elif c == 0:
-                cl.set_text_props(ha="left"); cl._loc = "left"
-                cl.set_facecolor(matplotlib.colors.to_rgba(col(order[r - 1]), .25))
-        ax.set_title("Summary (mean over boxes)", loc="left")
+                cl.set_text_props(ha="left", fontweight="bold" if order[r - 1] == "ours" else "normal"); cl._loc = "left"
+                cl.set_facecolor(matplotlib.colors.to_rgba(col(order[r - 1]), .22))
+            elif order[r - 1] == "ours":
+                cl.set_text_props(fontweight="bold")
+        titled(ax, letter, f"Summary (mean over {n} boxes)")
 
-    leg = [Patch(facecolor=CLASS_COLORS[c], label=CLASSES[c]) for c in range(5)]
+    leg = [Patch(facecolor=FIG_CLASS_COLORS[c], label=FIG_CLASSES[c]) for c in range(5)]
     f1_vs = lambda lv: {k: agg[k]["f1"][lv] * 100 for k in order}
     haus = {k: agg[k]["hausdorff"] for k in order}
     f1_lim = lambda lv: (max(-3, min(float(agg[k]["f1"][lv].min()) for k in order) * 100 - 14), 104)
     vcm = vs * 100
     haus_lines = [(vcm, "1 voxel"), (2 * vcm, "2 voxels")]
 
-    fig = plt.figure(figsize=(16, 9.6), constrained_layout=True)
-    gs = fig.add_gridspec(3, 3, width_ratios=[1.35, 1, 1], height_ratios=[1, 1, 0.07])
-    axs = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[0, 2]),
-           fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1]), fig.add_subplot(gs[1, 2])]
-    p_f1(axs[0], small=True)
-    p_stack(axs[1], "pg", "Precision side: regenerated cell → GT")
-    p_stack(axs[2], "gp", "Recall side: hidden GT cell → regenerated")
-    p_box(axs[3], f1_vs(3), "Per-box F1 (≤ 1 voxel, incl. vertex)", "F1 (%)", annotate="min", ylim=f1_lim(3))
-    p_box(axs[4], haus, "Worst error per box (Hausdorff distance)", "cm", ylim=(0, max(15, float(max(h.max() for h in haus.values())) * 1.15)), hlines=haus_lines)
-    p_table(axs[5])
-    for ax, ch_ in zip(axs, "abcdef"):
-        ax.text(-0.02, 1.07, f"({ch_})", transform=ax.transAxes, fontsize=11, fontweight="bold", va="bottom", ha="right")
-    axl = fig.add_subplot(gs[2, 1:])
-    axl.axis("off")
-    axl.legend(handles=leg, loc="center", ncol=5, fontsize=8, frameon=False, title="class of the nearest cell of the other set (panels b, c)", title_fontsize=8)
+    fig = plt.figure(figsize=(16, 5.9), constrained_layout=True)
+    gs = fig.add_gridspec(2, 3, width_ratios=[1.45, 1, 1], height_ratios=[1, 0.17])
+    ax_a, ax_b, ax_c = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[0, 2])
+    ax_l = fig.add_subplot(gs[1, :])
+    p_f1(ax_a, "a", legend=False)
+    p_stack(ax_b, "pg", "Precision side: regenerated → GT", "b")
+    p_stack(ax_c, "gp", "Recall side: hidden GT → regenerated", "c")
+    ax_l.axis("off")                                                    # legend rows below the charts (the summary table goes to LaTeX, see below)
+    mleg = [Patch(facecolor="none", edgecolor="none", label="Methods (a–c):")]
+    for k in order:
+        ph = Patch(facecolor=col(k), label=name(k))
+        if STYLE[k][3]:
+            ph.set_hatch(STYLE[k][3]); ph.set_edgecolor("#9a9a9a")
+        mleg.append(ph)
+    cleg = [Patch(facecolor="none", edgecolor="none", label="Nearest voxel in the other set (b, c):")] + leg
+    l1 = ax_l.legend(handles=mleg, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=len(mleg), fontsize=11, frameon=False,
+                     handlelength=1.5, handleheight=1.1, columnspacing=1.6, handletextpad=0.6)
+    ax_l.add_artist(l1)
+    ax_l.legend(handles=cleg, loc="upper center", bbox_to_anchor=(0.5, 0.48), ncol=len(cleg), fontsize=11, frameon=False,
+                handlelength=1.5, handleheight=1.1, columnspacing=1.6, handletextpad=0.6)
     fig.savefig(out / "figure_methods_compact.png", dpi=a.dpi, bbox_inches="tight")
     fig.savefig(out / "figure_methods_compact.pdf", bbox_inches="tight")
+    fig.savefig(out / "figure_methods_compact.svg", bbox_inches="tight")
     plt.close(fig)
+
+    # ---- the summary table as LaTeX (booktabs) instead of a panel of the figure
+    def tex_table():
+        esc = lambda t: t.replace("%", r"\%")
+        lines = [r"% requires \usepackage{booktabs}", r"\begin{table}[t]", r"\centering", r"\small",
+                 rf"\caption{{Completion quality of the compared box sources (mean over {n} boxes in {len(set(scenes))} scenes; {vs * 100:g}\,cm voxels). "
+                 r"F1 of the completed voxels with exact match and within one voxel (26-neighbourhood); chamfer and Hausdorff distance between regenerated and ground-truth voxels; "
+                 r"IoU of the box with the hand label (mean $\pm$ standard deviation over boxes).}",
+                 r"\label{tab:completion}", r"\begin{tabular}{lccccc}", r"\toprule",
+                 r"Method & F1 exact (\%) & F1 $\leq$ 1 voxel (\%) & Chamfer (cm) & Hausdorff (cm), median / max & IoU with label (\%) \\", r"\midrule"]
+        for k in order:
+            g = agg[k]
+            cells_ = [esc(name(k)), f"{g['prf'][0][2] * 100:.1f}", f"{g['prf'][3][2] * 100:.1f}",
+                      rf"${g['chamfer'].mean():.1f} \pm {g['chamfer'].std(ddof=1):.1f}$", f"{np.median(g['hausdorff']):.1f} / {g['hausdorff'].max():.1f}",
+                      "--" if k == "manual" else rf"${g['iou_manual'].mean() * 100:.1f} \pm {g['iou_manual'].std(ddof=1) * 100:.1f}$"]
+            if k == "ours":
+                cells_ = [rf"\textbf{{{c}}}" if not c.startswith("$") else rf"$\mathbf{{{c.strip('$')}}}$" for c in cells_]
+            lines.append(" & ".join(cells_) + r" \\")
+        lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+        (out / "comparison_table.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tex_table()
 
     def single(fn, fname, size=(9, 5.6), legend_classes=False):
         fig, ax = plt.subplots(figsize=size, constrained_layout=True)
@@ -380,14 +425,14 @@ def main():
         fig.savefig(out / "parts" / fname, dpi=200)
         plt.close(fig)
 
-    single(lambda ax: p_f1(ax), "a_f1_by_tolerance.png", (11, 6))
-    single(lambda ax: p_stack(ax, "pg", "Precision side: regenerated cell → nearest GT cell"), "b_precision_side.png", (8.5, 6), True)
-    single(lambda ax: p_stack(ax, "gp", "Recall side: hidden GT cell → nearest regenerated cell"), "c_recall_side.png", (8.5, 6), True)
+    single(lambda ax: p_f1(ax, ""), "a_f1_by_tolerance.png", (11, 6))
+    single(lambda ax: p_stack(ax, "pg", "Precision side: regenerated cell → nearest GT cell", ""), "b_precision_side.png", (8.5, 6), True)
+    single(lambda ax: p_stack(ax, "gp", "Recall side: hidden GT cell → nearest regenerated cell", ""), "c_recall_side.png", (8.5, 6), True)
     single(lambda ax: p_box(ax, f1_vs(3), "Per-box F1 (≤ 1 voxel, incl. vertex)", "F1 (%)", annotate="min", ylim=f1_lim(3)), "d_per_box_f1_1voxel.png", (8.5, 5.6))
     single(lambda ax: p_box(ax, f1_vs(0), "Per-box F1 (exact cell match)", "F1 (%)", annotate="min", ylim=f1_lim(0)), "d2_per_box_f1_exact.png", (8.5, 5.6))
     single(lambda ax: p_box(ax, haus, "Worst error per box (Hausdorff distance)", "cm", ylim=(0, max(15, float(max(h.max() for h in haus.values())) * 1.15)), hlines=haus_lines),
            "e_worst_error_per_box.png", (8.5, 5.6))
-    single(p_table, "f_summary_table.png", (10, 3.2))
+    single(lambda ax: p_table(ax, ""), "d_summary_table.png", (11, 3.0))
     fig, axs3 = plt.subplots(1, 3, figsize=(18, 5.4), constrained_layout=True)          # P / R / F1 per tolerance level
     for ax, (mi, nm) in zip(axs3, enumerate(("Precision", "Recall", "F1"))):
         w = 0.82 / len(order)
@@ -424,16 +469,16 @@ def main():
          **{f"F1_{LEVEL_SHORT[lv]}_ci_lo": agg[k]["ci"][lv][1] for lv in range(4)}, **{f"F1_{LEVEL_SHORT[lv]}_ci_hi": agg[k]["ci"][lv][2] for lv in range(4)},
          **{f"P_{LEVEL_SHORT[lv]}": agg[k]["prf"][lv][0] for lv in range(4)}, **{f"R_{LEVEL_SHORT[lv]}": agg[k]["prf"][lv][1] for lv in range(4)},
          "score_exact": agg[k]["exact"].mean(), "score_tol": agg[k]["tol"].mean(), "score_graded": agg[k]["graded"].mean(),
-         "chamfer_cm": agg[k]["chamfer"].mean(), "hausdorff_median_cm": float(np.median(agg[k]["hausdorff"])), "hausdorff_max_cm": float(agg[k]["hausdorff"].max()),
-         "iou_with_manual": agg[k]["iou_manual"].mean(), **{f"pg_{c}": agg[k]["pg"][j] / max(agg[k]["pg"].sum(), 1) * 100 for j, c in enumerate(("exact", "face", "edge", "vertex", "far"))},
+         "chamfer_cm": agg[k]["chamfer"].mean(), "chamfer_sd_cm": agg[k]["chamfer"].std(ddof=1), "hausdorff_median_cm": float(np.median(agg[k]["hausdorff"])), "hausdorff_max_cm": float(agg[k]["hausdorff"].max()),
+         "iou_with_manual": agg[k]["iou_manual"].mean(), "iou_with_manual_sd": agg[k]["iou_manual"].std(ddof=1), **{f"pg_{c}": agg[k]["pg"][j] / max(agg[k]["pg"].sum(), 1) * 100 for j, c in enumerate(("exact", "face", "edge", "vertex", "far"))},
          **{f"gp_{c}": agg[k]["gp"][j] / max(agg[k]["gp"].sum(), 1) * 100 for j, c in enumerate(("exact", "face", "edge", "vertex", "far"))}} for k in order])
     cap = (f"Figure. Completion of LiDAR points hidden by an occluder, using four different boxes of the target ({n} boxes, {len(set(scenes))} scenes, {vs * 100:g} cm voxels): "
-           f"the box fitted to the camera cluster by traditional CV, the same box corrected by learned face shifts (ours; out-of-fold), a PointNet that regresses the box from the "
-           f"cluster (out-of-fold), and the manually labelled box. Blocked LiDAR rays are extended to the front face of each box and compared with the ground truth scan taken "
-           f"without the occluder. (a) F1 of the voxelised completion when a hit must be an exact voxel or may be a neighbouring voxel (face; face and edge; face, edge and vertex), "
-           f"mean over boxes with 95% CI over scenes. (b, c) Where the regenerated cells find their nearest ground-truth cell (precision side) and where the hidden ground-truth cells "
-           f"find their nearest regenerated cell (recall side). (d) Per-box F1 at 1-voxel tolerance; diamonds = mean. (e) Largest distance between a cell and its nearest cell of the other set "
-           f"(Hausdorff distance) per box. (f) Summary." + ("" if a.no_ceiling else " The grey bars are the best candidate of the shift grid chosen with the ground truth (an upper reference, not a method)."))
+           f"the top-slice fit (deterministic box fit to the top slice of the camera cluster, extended to the floor), ShiftFit (ours: the same box with learned per-face shifts, out-of-fold), "
+           f"a PointNet that regresses the box from the cluster (out-of-fold), and the hand-labelled box. Blocked LiDAR rays are extended to the front face of each box and compared with the ground truth scan taken "
+           f"without the occluder. (a) F1 of the voxelised completion when a hit must be the same voxel or may be a neighbour sharing a face (6-neighbourhood), an edge (18) or a vertex (26); "
+           f"mean over boxes, error bars = 95% bootstrap CI over scenes. (b, c) Where the regenerated voxels find their nearest ground-truth voxel (precision side) and where the hidden ground-truth voxels "
+           f"find their nearest regenerated voxel (recall side). Chamfer / Hausdorff distances and the IoU of each box with the hand label are in comparison_table.tex."
+           + ("" if a.no_ceiling else " Hatched: oracle shift, the best candidate of the shift grid chosen with the ground truth (an upper reference, not a method)."))
     (out / "FIGURE_CAPTION.txt").write_text(cap + "\n")
 
     # ---- gates -----------------------------------------------------------------------------------------------------

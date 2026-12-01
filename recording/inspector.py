@@ -16,6 +16,8 @@ Controls (Open3D window):
   - Q / Escape   : close window and go back to selection
 """
 
+from __future__ import annotations
+
 import os
 import sys
 import json
@@ -25,7 +27,7 @@ import open3d as o3d
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 
-ROOT_DATA_FOLDER = "data"
+ROOT_DATA_FOLDER = "dataset"
 SLIDESHOW_DURATION_SECONDS = 0.75
 
 def list_recordings(root: str) -> list[dict]:
