@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="476" height="256" viewBox="0 0 476 256" font-family="Helvetica, Arial, sans-serif">
+<title>Overview: learned face shifts for LiDAR occlusion completion</title>
+<rect width="476" height="256" fill="#FFFFFF"/>
+<defs><linearGradient id="depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E39B5B" stop-opacity="0.55"/><stop offset="0.55" stop-color="#988476" stop-opacity="0.2"/><stop offset="1" stop-color="#4C6E91" stop-opacity="0.32"/></linearGradient><linearGradient id="depthbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E39B5B"/><stop offset="1" stop-color="#4C6E91"/></linearGradient><marker id="aht" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0F7266"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5E584F"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B665E"/></marker><marker id="axr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.5" markerHeight="4.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#C8403A"/></marker><marker id="axg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.5" markerHeight="4.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3E9B52"/></marker><marker id="axb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.5" markerHeight="4.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3D6CC4"/></marker><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#6B665E" stroke-width="0.8"/></pattern><clipPath id="scene"><rect x="0" y="0" width="476" height="256"/></clipPath></defs>
+<g clip-path="url(#scene)">
+<polygon points="238.0,46.0 0,214 476.0,214" fill="url(#depth)"/>
+<polyline points="0,214 238.0,46.0 476.0,214" fill="none" stroke="#4C6E91" stroke-opacity="0.55" stroke-width="0.8" stroke-dasharray="3 3"/>
+</g>
+<rect x="196" y="16" width="84" height="5" fill="url(#hatch)"/><line x1="196" y1="21" x2="280" y2="21" stroke="#6B665E" stroke-width="1"/>
+<line x1="238.0" y1="21" x2="238.0" y2="28" stroke="#6B665E" stroke-width="1.2"/>
+<rect x="222.0" y="28" width="32" height="13" rx="2.5" fill="#23262B"/><circle cx="238.0" cy="43.5" r="3.4" fill="#4C6E91" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="219.0" y="34.0" font-size="9.5" fill="#23262B" text-anchor="end" font-weight="normal">RGB-D camera</text>
+<rect x="173" y="39" width="46" height="4.5" fill="url(#depthbar)"/>
+<text x="173.0" y="52.0" font-size="8" fill="#6B665E" text-anchor="start" font-weight="normal">near</text>
+<text x="219.0" y="52.0" font-size="8" fill="#6B665E" text-anchor="end" font-weight="normal">far</text>
+<g transform="translate(-15, -17)">
+  <line x1="279" y1="48" x2="296.0" y2="48.0" stroke="#C8403A" stroke-width="1.3" marker-end="url(#axr)"/>
+  <text x="298.0" y="51.5" font-size="10" fill="#C8403A" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑥<tspan font-size="6.8" dy="2.0" font-style="normal">C</tspan><tspan dy="-2.0"> </tspan></text>
+  <line x1="279" y1="48" x2="290.4" y2="55.4" stroke="#3E9B52" stroke-width="1.3" marker-end="url(#axg)"/>
+  <text x="292.0" y="64.0" font-size="10" fill="#3E9B52" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑦<tspan font-size="6.8" dy="2.0" font-style="normal">C</tspan><tspan dy="-2.0"> </tspan></text>
+  <line x1="279" y1="48" x2="279.0" y2="65.0" stroke="#3D6CC4" stroke-width="1.3" marker-end="url(#axb)"/>
+  <text x="279.0" y="74.0" font-size="10" fill="#3D6CC4" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑧<tspan font-size="6.8" dy="2.0" font-style="normal">C</tspan><tspan dy="-2.0"> </tspan></text>
+</g>
+<line x1="6" y1="214" x2="470" y2="214" stroke="#23262B" stroke-opacity="0.35" stroke-width="1"/>
+<g transform="translate(16 0)">
+<rect x="20" y="180" width="88" height="26" rx="5" fill="#9C978E" stroke="#77736B" stroke-width="1"/>
+<circle cx="38" cy="208" r="6" fill="#23262B"/><circle cx="90" cy="208" r="6" fill="#23262B"/>
+<polygon points="82.00,180.00 106.00,180.00 98.00,171.00 74.00,171.00" fill="#F4F1EA" stroke="#A8A298" stroke-width="0.6"/>
+<polygon points="83.00,179.44 104.00,179.44 97.00,171.56 76.00,171.56" fill="#16181B"/>
+<polygon points="81.00,173.81 84.00,173.81 83.00,172.69 80.00,172.69" fill="#F4F1EA"/>
+<polygon points="87.00,173.81 90.00,173.81 89.00,172.69 86.00,172.69" fill="#F4F1EA"/>
+<polygon points="85.00,174.94 88.00,174.94 87.00,173.81 84.00,173.81" fill="#F4F1EA"/>
+<polygon points="91.00,174.94 94.00,174.94 93.00,173.81 90.00,173.81" fill="#F4F1EA"/>
+<polygon points="94.00,174.94 97.00,174.94 96.00,173.81 93.00,173.81" fill="#F4F1EA"/>
+<polygon points="86.00,176.06 89.00,176.06 88.00,174.94 85.00,174.94" fill="#F4F1EA"/>
+<polygon points="89.00,176.06 92.00,176.06 91.00,174.94 88.00,174.94" fill="#F4F1EA"/>
+<polygon points="84.00,177.19 87.00,177.19 86.00,176.06 83.00,176.06" fill="#F4F1EA"/>
+<polygon points="90.00,177.19 93.00,177.19 92.00,176.06 89.00,176.06" fill="#F4F1EA"/>
+<polygon points="96.00,177.19 99.00,177.19 98.00,176.06 95.00,176.06" fill="#F4F1EA"/>
+<polygon points="85.00,178.31 88.00,178.31 87.00,177.19 84.00,177.19" fill="#F4F1EA"/>
+<polygon points="88.00,178.31 91.00,178.31 90.00,177.19 87.00,177.19" fill="#F4F1EA"/>
+<polygon points="91.00,178.31 94.00,178.31 93.00,177.19 90.00,177.19" fill="#F4F1EA"/>
+  <rect x="60" y="168" width="16" height="12" fill="#77736B"/>
+
+<text x="93.0" y="190.0" font-size="8" fill="#23262B" text-anchor="middle" font-weight="normal">ArUco</text>
+<text x="64.0" y="228.0" font-size="10" fill="#6B665E" text-anchor="middle" font-weight="normal">robot</text>
+<circle cx="22" cy="170" r="6" fill="#FFFFFF" stroke="#23262B" stroke-width="1"/>
+<text x="22.0" y="173.2" font-size="9" fill="#23262B" text-anchor="middle" font-weight="bold">1</text>
+<polygon points="140,146 126,137 126,205 140,214" fill="#CBBC9C" stroke="#A8946E"/>
+<rect x="140" y="146" width="42" height="68" fill="#DDCCAA" stroke="#A8946E"/>
+<polygon points="140,146 182,146 168,137 126,137" fill="#E7DBC4" stroke="#A8946E"/>
+<text x="161.0" y="228.0" font-size="10" fill="#6B665E" text-anchor="middle" font-weight="normal">occluder</text>
+<polygon points="248,124 234,115 234,205 248,214" fill="#BDC0C3" stroke="#8D949B"/>
+<rect x="248" y="124" width="64" height="90" fill="#CDD1D4" stroke="#8D949B"/>
+<polygon points="248,124 312,124 298,115 234,115" fill="#DCDFE1" stroke="#8D949B"/>
+<text x="276.0" y="228.0" font-size="10" fill="#6B665E" text-anchor="middle" font-weight="normal">hidden box (LiDAR blind spot)</text>
+<circle cx="151.5" cy="144.6" r="1.3" fill="#978476"/>
+<circle cx="157.4" cy="142.6" r="1.3" fill="#998575"/>
+<circle cx="135.3" cy="141.8" r="1.3" fill="#9B8575"/>
+<circle cx="141.7" cy="145.3" r="1.3" fill="#978476"/>
+<circle cx="146.3" cy="138.8" r="1.3" fill="#9D8674"/>
+<circle cx="153.1" cy="137.7" r="1.3" fill="#9E8773"/>
+<circle cx="158.7" cy="142.6" r="1.3" fill="#9A8575"/>
+<circle cx="172.0" cy="143.4" r="1.3" fill="#998576"/>
+<circle cx="144.4" cy="144.7" r="1.3" fill="#978476"/>
+<circle cx="139.4" cy="141.5" r="1.3" fill="#9B8675"/>
+<circle cx="161.6" cy="142.5" r="1.3" fill="#998575"/>
+<circle cx="139.6" cy="144.1" r="1.3" fill="#988576"/>
+<circle cx="162.6" cy="141.9" r="1.3" fill="#9A8575"/>
+<circle cx="154.8" cy="143.8" r="1.3" fill="#998576"/>
+<circle cx="163.6" cy="139.7" r="1.3" fill="#9C8674"/>
+<circle cx="149.8" cy="138.6" r="1.3" fill="#9E8674"/>
+<circle cx="166.6" cy="143.6" r="1.3" fill="#998576"/>
+<circle cx="147.0" cy="139.2" r="1.3" fill="#9D8674"/>
+<circle cx="139.5" cy="142.2" r="1.3" fill="#9A8575"/>
+<circle cx="164.1" cy="141.0" r="1.3" fill="#9B8675"/>
+<circle cx="172.4" cy="143.0" r="1.3" fill="#998576"/>
+<circle cx="158.0" cy="141.4" r="1.3" fill="#9A8575"/>
+<circle cx="162.1" cy="136.9" r="1.3" fill="#9E8774"/>
+<circle cx="132.7" cy="139.8" r="1.3" fill="#9C8674"/>
+<circle cx="153.3" cy="137.2" r="1.3" fill="#9F8773"/>
+<circle cx="146.8" cy="139.7" r="1.3" fill="#9C8674"/>
+<circle cx="134.5" cy="141.9" r="1.3" fill="#9A8575"/>
+<circle cx="131.7" cy="139.3" r="1.3" fill="#9D8674"/>
+<circle cx="142.0" cy="143.1" r="1.3" fill="#988576"/>
+<circle cx="137.1" cy="142.5" r="1.3" fill="#9A8575"/>
+<circle cx="150.7" cy="138.4" r="1.3" fill="#9E8674"/>
+<circle cx="131.6" cy="151.6" r="1.25" fill="#908279" fill-opacity="0.89"/>
+<circle cx="136.6" cy="149.4" r="1.25" fill="#938378" fill-opacity="0.95"/>
+<circle cx="126.1" cy="160.2" r="1.25" fill="#88807C" fill-opacity="0.75"/>
+<circle cx="139.5" cy="145.1" r="1.25" fill="#978476" fill-opacity="1.00"/>
+<circle cx="138.3" cy="148.1" r="1.25" fill="#948377" fill-opacity="0.99"/>
+<circle cx="128.0" cy="158.4" r="1.25" fill="#89807B" fill-opacity="0.82"/>
+<circle cx="140.3" cy="147.4" r="1.25" fill="#958477" fill-opacity="0.99"/>
+<circle cx="137.5" cy="148.7" r="1.25" fill="#938377" fill-opacity="0.95"/>
+<circle cx="140.3" cy="146.3" r="1.25" fill="#968477" fill-opacity="1.00"/>
+<circle cx="130.9" cy="157.9" r="1.25" fill="#8A807B" fill-opacity="0.84"/>
+<circle cx="131.8" cy="154.7" r="1.25" fill="#8D817A" fill-opacity="0.85"/>
+<circle cx="131.6" cy="154.7" r="1.25" fill="#8D817A" fill-opacity="0.85"/>
+<circle cx="139.2" cy="151.5" r="1.25" fill="#908279" fill-opacity="0.95"/>
+<circle cx="140.9" cy="143.2" r="1.25" fill="#998576" fill-opacity="1.00"/>
+<circle cx="129.6" cy="156.8" r="1.25" fill="#8B817A" fill-opacity="0.84"/>
+<circle cx="134.5" cy="151.9" r="1.25" fill="#908279" fill-opacity="0.92"/>
+<circle cx="117.1" cy="145.5" r="1.25" fill="#978476" fill-opacity="0.85"/>
+<circle cx="118.9" cy="142.7" r="1.25" fill="#998575" fill-opacity="0.89"/>
+<circle cx="120.7" cy="141.2" r="1.25" fill="#9B8675" fill-opacity="0.92"/>
+<circle cx="122.3" cy="138.9" r="1.25" fill="#9D8674" fill-opacity="0.93"/>
+<circle cx="118.5" cy="145.4" r="1.25" fill="#978476" fill-opacity="0.86"/>
+<circle cx="123.7" cy="140.9" r="1.25" fill="#9B8675" fill-opacity="0.96"/>
+<circle cx="122.2" cy="140.6" r="1.25" fill="#9B8675" fill-opacity="0.96"/>
+<circle cx="124.8" cy="141.8" r="1.25" fill="#9A8575" fill-opacity="0.97"/>
+<circle cx="119.9" cy="140.8" r="1.25" fill="#9B8675" fill-opacity="0.93"/>
+<circle cx="121.2" cy="140.9" r="1.25" fill="#9B8675" fill-opacity="0.91"/>
+<circle cx="117.6" cy="143.8" r="1.25" fill="#988576" fill-opacity="0.85"/>
+<circle cx="272.7" cy="119.6" r="1.3" fill="#B08C6D"/>
+<circle cx="281.2" cy="123.6" r="1.3" fill="#AB8A6F"/>
+<circle cx="237.1" cy="116.9" r="1.3" fill="#B28C6D"/>
+<circle cx="252.4" cy="119.7" r="1.3" fill="#AF8C6E"/>
+<circle cx="261.6" cy="118.8" r="1.3" fill="#B08C6D"/>
+<circle cx="272.6" cy="117.3" r="1.3" fill="#B28C6D"/>
+<circle cx="260.0" cy="121.8" r="1.3" fill="#AE8B6E"/>
+<circle cx="290.3" cy="118.8" r="1.3" fill="#B08C6D"/>
+<circle cx="300.2" cy="119.8" r="1.3" fill="#AF8B6E"/>
+<circle cx="280.1" cy="118.8" r="1.3" fill="#AF8C6D"/>
+<circle cx="269.5" cy="119.2" r="1.3" fill="#B08C6D"/>
+<circle cx="265.4" cy="115.3" r="1.3" fill="#B38D6C"/>
+<circle cx="304.7" cy="120.9" r="1.3" fill="#AD8B6E"/>
+<circle cx="270.6" cy="115.6" r="1.3" fill="#B38D6C"/>
+<circle cx="249.6" cy="119.8" r="1.3" fill="#AF8B6E"/>
+<circle cx="249.3" cy="122.4" r="1.3" fill="#AD8B6E"/>
+<circle cx="285.6" cy="116.2" r="1.3" fill="#B38D6C"/>
+<circle cx="247.9" cy="117.4" r="1.3" fill="#B18C6D"/>
+<circle cx="291.0" cy="115.1" r="1.3" fill="#B38D6C"/>
+<circle cx="248.7" cy="115.1" r="1.3" fill="#B38D6C"/>
+<circle cx="299.7" cy="116.8" r="1.3" fill="#B28C6C"/>
+<circle cx="252.3" cy="119.8" r="1.3" fill="#AF8B6E"/>
+<circle cx="256.1" cy="121.1" r="1.3" fill="#AE8B6E"/>
+<circle cx="293.9" cy="123.4" r="1.3" fill="#AB8A6F"/>
+<circle cx="244.5" cy="120.9" r="1.3" fill="#AE8B6E"/>
+<circle cx="280.8" cy="120.5" r="1.3" fill="#B08C6D"/>
+<circle cx="284.9" cy="115.7" r="1.3" fill="#B38D6C"/>
+<circle cx="251.0" cy="122.3" r="1.3" fill="#AE8B6E"/>
+<circle cx="263.5" cy="123.0" r="1.3" fill="#AC8B6F"/>
+<circle cx="262.3" cy="115.9" r="1.3" fill="#B38D6C"/>
+<circle cx="244.7" cy="115.4" r="1.3" fill="#B38D6C"/>
+<circle cx="274.7" cy="117.8" r="1.3" fill="#B18C6D"/>
+<circle cx="286.1" cy="120.2" r="1.3" fill="#AF8B6E"/>
+<circle cx="239.5" cy="115.1" r="1.3" fill="#B38D6C"/>
+<circle cx="241.4" cy="115.8" r="1.3" fill="#B28D6C"/>
+<circle cx="240.2" cy="115.9" r="1.3" fill="#B28D6C"/>
+<circle cx="270.4" cy="115.8" r="1.3" fill="#B38D6C"/>
+<circle cx="263.3" cy="122.5" r="1.3" fill="#AC8B6F"/>
+<circle cx="252.7" cy="122.5" r="1.3" fill="#AD8B6E"/>
+<circle cx="248.4" cy="122.1" r="1.3" fill="#AD8B6E"/>
+<circle cx="292.5" cy="121.7" r="1.3" fill="#AE8B6E"/>
+<circle cx="277.5" cy="122.4" r="1.3" fill="#AD8B6E"/>
+<circle cx="263.8" cy="123.9" r="1.3" fill="#AB8A6F"/>
+<circle cx="287.2" cy="119.2" r="1.3" fill="#B08C6D"/>
+<circle cx="306.3" cy="123.5" r="1.3" fill="#AC8B6F"/>
+<circle cx="294.4" cy="119.4" r="1.3" fill="#AF8B6E"/>
+<circle cx="266.1" cy="119.5" r="1.3" fill="#B08C6D"/>
+<circle cx="278.3" cy="114.7" r="1.3" fill="#B38D6C"/>
+<circle cx="339.1" cy="150.0" r="1.25" fill="#928378" fill-opacity="0.57"/>
+<circle cx="319.9" cy="133.8" r="1.25" fill="#A28872" fill-opacity="0.85"/>
+<circle cx="313.0" cy="124.8" r="1.25" fill="#AB8A6F" fill-opacity="0.99"/>
+<circle cx="314.0" cy="128.8" r="1.25" fill="#A78971" fill-opacity="0.95"/>
+<circle cx="347.7" cy="160.1" r="1.25" fill="#88807C" fill-opacity="0.41"/>
+<circle cx="316.3" cy="129.0" r="1.25" fill="#A78971" fill-opacity="0.91"/>
+<circle cx="315.8" cy="126.0" r="1.25" fill="#A98A70" fill-opacity="0.95"/>
+<circle cx="352.5" cy="167.8" r="1.25" fill="#807D7F" fill-opacity="0.31"/>
+<circle cx="316.9" cy="130.4" r="1.25" fill="#A58971" fill-opacity="0.91"/>
+<circle cx="320.9" cy="134.7" r="1.25" fill="#A18773" fill-opacity="0.84"/>
+<circle cx="326.0" cy="138.0" r="1.25" fill="#9E8674" fill-opacity="0.76"/>
+<circle cx="327.3" cy="141.0" r="1.25" fill="#9B8675" fill-opacity="0.74"/>
+<circle cx="313.2" cy="125.0" r="1.25" fill="#AA8A6F" fill-opacity="0.98"/>
+<circle cx="312.3" cy="123.9" r="1.25" fill="#AB8A6F" fill-opacity="1.00"/>
+<circle cx="331.9" cy="142.4" r="1.25" fill="#9A8575" fill-opacity="0.67"/>
+<circle cx="334.4" cy="147.5" r="1.25" fill="#958477" fill-opacity="0.61"/>
+<circle cx="320.2" cy="133.5" r="1.25" fill="#A28872" fill-opacity="0.82"/>
+<circle cx="317.3" cy="126.3" r="1.25" fill="#A98A70" fill-opacity="0.96"/>
+<circle cx="310.8" cy="125.6" r="1.25" fill="#AA8A6F" fill-opacity="0.99"/>
+<circle cx="331.2" cy="146.1" r="1.25" fill="#968477" fill-opacity="0.64"/>
+<circle cx="312.2" cy="125.0" r="1.25" fill="#AA8A6F" fill-opacity="0.96"/>
+<circle cx="344.4" cy="159.0" r="1.25" fill="#89807B" fill-opacity="0.44"/>
+<circle cx="329.1" cy="145.4" r="1.25" fill="#978476" fill-opacity="0.67"/>
+<circle cx="335.6" cy="150.0" r="1.25" fill="#928378" fill-opacity="0.58"/>
+<circle cx="314.3" cy="125.9" r="1.25" fill="#AA8A70" fill-opacity="0.96"/>
+<circle cx="345.0" cy="156.9" r="1.25" fill="#8B817A" fill-opacity="0.44"/>
+<circle cx="317.6" cy="137.6" r="1.25" fill="#9E8774" fill-opacity="0.64"/>
+<circle cx="296.9" cy="115.5" r="1.25" fill="#B38D6C" fill-opacity="1.00"/>
+<circle cx="310.8" cy="130.1" r="1.25" fill="#A68971" fill-opacity="0.74"/>
+<circle cx="298.3" cy="115.7" r="1.25" fill="#B38D6C" fill-opacity="0.99"/>
+<circle cx="298.0" cy="115.8" r="1.25" fill="#B38D6C" fill-opacity="0.99"/>
+<circle cx="303.6" cy="119.2" r="1.25" fill="#B08C6D" fill-opacity="0.93"/>
+<circle cx="309.1" cy="130.3" r="1.25" fill="#A58971" fill-opacity="0.75"/>
+<circle cx="321.8" cy="141.6" r="1.25" fill="#9A8575" fill-opacity="0.59"/>
+<circle cx="317.4" cy="139.7" r="1.25" fill="#9C8674" fill-opacity="0.62"/>
+<circle cx="303.5" cy="120.9" r="1.25" fill="#AE8B6E" fill-opacity="0.91"/>
+<circle cx="314.5" cy="135.4" r="1.25" fill="#A08773" fill-opacity="0.69"/>
+<circle cx="303.7" cy="120.7" r="1.25" fill="#AE8B6E" fill-opacity="0.90"/>
+<circle cx="319.1" cy="140.6" r="1.25" fill="#9B8675" fill-opacity="0.59"/>
+<circle cx="312.2" cy="129.3" r="1.25" fill="#A68971" fill-opacity="0.77"/>
+<circle cx="332.5" cy="155.5" r="1.25" fill="#8C817A" fill-opacity="0.38"/>
+<circle cx="337.7" cy="158.6" r="1.25" fill="#89807B" fill-opacity="0.34"/>
+<circle cx="328.3" cy="150.9" r="1.25" fill="#918378" fill-opacity="0.46"/>
+<circle cx="303.4" cy="122.2" r="1.25" fill="#AD8B6E" fill-opacity="0.90"/>
+<circle cx="304.5" cy="119.0" r="1.25" fill="#B08C6D" fill-opacity="0.93"/>
+<circle cx="313.1" cy="133.3" r="1.25" fill="#A38872" fill-opacity="0.72"/>
+<circle cx="328.0" cy="147.5" r="1.25" fill="#958477" fill-opacity="0.46"/>
+<circle cx="321.9" cy="142.9" r="1.25" fill="#998575" fill-opacity="0.57"/>
+<circle cx="314.1" cy="131.0" r="1.25" fill="#A58871" fill-opacity="0.75"/>
+<circle cx="312.0" cy="130.2" r="1.25" fill="#A58971" fill-opacity="0.75"/>
+<circle cx="300.4" cy="116.9" r="1.25" fill="#B28C6D" fill-opacity="0.96"/>
+<circle cx="330.1" cy="152.9" r="1.25" fill="#8F8279" fill-opacity="0.44"/>
+<rect x="245.5" y="121.5" width="69.0" height="92.5" fill="none" stroke="#5E584F" stroke-width="1.8" stroke-dasharray="6 2 1.5 2"/>
+<rect x="277" y="137" width="58" height="77" fill="none" stroke="#A34230" stroke-width="1.6" stroke-dasharray="4 3"/>
+<rect x="259" y="124" width="63" height="90" fill="none" stroke="#0F7266" stroke-width="2"/>
+<line x1="276" y1="147" x2="260" y2="147" stroke="#0F7266" stroke-width="1.5" marker-end="url(#aht)"/>
+<text x="268.0" y="143.0" font-size="9" fill="#0F7266" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝛿<tspan font-size="6.8" dy="2" font-style="normal">x−</tspan></text>
+<line x1="334" y1="186" x2="323" y2="186" stroke="#0F7266" stroke-width="1.5" marker-end="url(#aht)"/>
+<text x="339.0" y="189.0" font-size="9" fill="#0F7266" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝛿<tspan font-size="6.8" dy="2" font-style="normal">x+</tspan></text>
+<line x1="303" y1="136" x2="303" y2="125" stroke="#0F7266" stroke-width="1.5" marker-end="url(#aht)"/>
+<text x="299.0" y="133.5" font-size="9" fill="#0F7266" text-anchor="end" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝛿<tspan font-size="6.8" dy="2" font-style="normal">z+</tspan></text>
+<line x1="297" y1="212" x2="285.4" y2="203.9" stroke="#0F7266" stroke-width="1.5" marker-end="url(#aht)"/>
+<text x="296.0" y="208.0" font-size="9" fill="#0F7266" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝛿<tspan font-size="6.8" dy="2" font-style="normal">y+</tspan></text>
+<line x1="258" y1="147" x2="246.5" y2="147" stroke="#5E584F" stroke-width="1.5" marker-end="url(#ahs)"/>
+<text x="255.4" y="144.0" font-size="7.5" fill="#5E584F" text-anchor="start" font-weight="bold" transform="rotate(-90 255.4 144.0)">Loss</text>
+<circle cx="232" cy="152" r="6" fill="#FFFFFF" stroke="#23262B" stroke-width="1"/>
+<text x="232.0" y="155.2" font-size="9" fill="#23262B" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="345" cy="205" r="6" fill="#FFFFFF" stroke="#23262B" stroke-width="1"/>
+<text x="345.0" y="208.2" font-size="9" fill="#23262B" text-anchor="middle" font-weight="bold">2</text>
+<text x="341.0" y="145.0" font-size="9.5" fill="#A34230" text-anchor="start" font-weight="bold">top-slice fit</text>
+<text x="326.0" y="132.0" font-size="9.5" fill="#0F7266" text-anchor="start" font-weight="bold">ShiftFit (ours)</text>
+<text x="242.0" y="130" font-size="9.5" fill="#5E584F" text-anchor="end" font-weight="bold">oracle shift</text>
+<line x1="72.0" y1="159.0" x2="196" y2="117" stroke="#23262B" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+<line x1="72.0" y1="159.0" x2="176" y2="97" stroke="#23262B" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+<line x1="72.0" y1="159.0" x2="152" y2="83" stroke="#23262B" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+<line x1="72.0" y1="159.0" x2="140" y2="162" stroke="#23262B" stroke-opacity="0.75" stroke-width="1.1"/>
+<line x1="182" y1="163.9" x2="259" y2="167.2" stroke="#0F7266" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="259" y1="167.2" x2="277" y2="168.0" stroke="#A34230" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="1.5 2"/>
+<path d="M274.4,165.4l5.2,5.2m0,-5.2l-5.2,5.2" stroke="#A34230" stroke-width="1.3"/>
+<circle cx="140" cy="162" r="2.6" fill="#23262B"/>
+<circle cx="259" cy="167.2" r="3.2" fill="#FFFFFF" stroke="#0F7266" stroke-width="1.8"/>
+<line x1="72.0" y1="159.0" x2="140" y2="167" stroke="#23262B" stroke-opacity="0.75" stroke-width="1.1"/>
+<line x1="182" y1="171.9" x2="259" y2="181.0" stroke="#0F7266" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="259" y1="181.0" x2="277" y2="183.1" stroke="#A34230" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="1.5 2"/>
+<path d="M274.4,180.5l5.2,5.2m0,-5.2l-5.2,5.2" stroke="#A34230" stroke-width="1.3"/>
+<circle cx="140" cy="167" r="2.6" fill="#23262B"/>
+<circle cx="259" cy="181.0" r="3.2" fill="#FFFFFF" stroke="#0F7266" stroke-width="1.8"/>
+<line x1="72.0" y1="159.0" x2="140" y2="172" stroke="#23262B" stroke-opacity="0.75" stroke-width="1.1"/>
+<line x1="182" y1="180.0" x2="259" y2="194.8" stroke="#0F7266" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="259" y1="194.8" x2="277" y2="198.2" stroke="#A34230" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="1.5 2"/>
+<path d="M274.4,195.6l5.2,5.2m0,-5.2l-5.2,5.2" stroke="#A34230" stroke-width="1.3"/>
+<circle cx="140" cy="172" r="2.6" fill="#23262B"/>
+<circle cx="259" cy="194.8" r="3.2" fill="#FFFFFF" stroke="#0F7266" stroke-width="1.8"/>
+<line x1="72.0" y1="159.0" x2="140" y2="177" stroke="#23262B" stroke-opacity="0.75" stroke-width="1.1"/>
+<line x1="182" y1="188.1" x2="259" y2="208.5" stroke="#0F7266" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<line x1="259" y1="208.5" x2="277" y2="213.3" stroke="#A34230" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="1.5 2"/>
+<path d="M274.4,210.7l5.2,5.2m0,-5.2l-5.2,5.2" stroke="#A34230" stroke-width="1.3"/>
+<circle cx="140" cy="177" r="2.6" fill="#23262B"/>
+<circle cx="259" cy="208.5" r="3.2" fill="#FFFFFF" stroke="#0F7266" stroke-width="1.8"/>
+<circle cx="214" cy="205" r="6" fill="#FFFFFF" stroke="#23262B" stroke-width="1"/>
+<text x="214.0" y="208.2" font-size="9" fill="#23262B" text-anchor="middle" font-weight="bold">4</text>
+<rect x="63" y="150" width="9" height="18" rx="2" fill="#2B2F35"/>
+<path d="M72,150 A9,9 0 0 1 72,168 Z" fill="#59626D"/>
+<path d="M72,153.5 A5.5,5.5 0 0 1 72,164.5" fill="none" stroke="#9AA4AE" stroke-opacity="0.55" stroke-width="0.7"/>
+<line x1="72" y1="150" x2="72" y2="168" stroke="#9AA4AE" stroke-opacity="0.6" stroke-width="0.7"/>
+<text x="82.0" y="145.0" font-size="8" fill="#23262B" text-anchor="end" font-weight="normal">LiDAR</text>
+<g transform="translate(10, 0)">
+  <line x1="24" y1="160" x2="40.0" y2="160.0" stroke="#C8403A" stroke-width="1.3" marker-end="url(#axr)"/>
+  <text x="38.0" y="156" font-size="10" fill="#C8403A" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑥<tspan font-size="6.8" dy="2.0" font-style="normal">L</tspan><tspan dy="-2.0"> </tspan></text>
+  <line x1="24" y1="160" x2="13.2" y2="153.1" stroke="#3E9B52" stroke-width="1.3" marker-end="url(#axg)"/>
+  <text x="10.7" y="153.0" font-size="10" fill="#3E9B52" text-anchor="end" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑦<tspan font-size="6.8" dy="2.0" font-style="normal">L</tspan><tspan dy="-2.0"> </tspan></text>
+  <line x1="24" y1="160" x2="24.0" y2="144.0" stroke="#3D6CC4" stroke-width="1.3" marker-end="url(#axb)"/>
+  <text x="25.0" y="142.5" font-size="10" fill="#3D6CC4" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑧<tspan font-size="6.8" dy="2.0" font-style="normal">L</tspan><tspan dy="-2.0"> </tspan></text>
+</g>
+</g>
+<rect x="6" y="6" width="142" height="82" rx="4" fill="#FFFFFF" stroke="#6B665E" stroke-width="0.9" stroke-dasharray="4 3"/>
+<circle cx="18" cy="17.5" r="2.6" fill="#23262B"/>
+<text x="28.0" y="21.0" font-size="9.5" fill="#23262B" text-anchor="start" font-weight="normal">measured LiDAR point</text>
+<circle cx="18" cy="31.5" r="3" fill="#FFF" stroke="#0F7266" stroke-width="1.7"/>
+<text x="28.0" y="35.0" font-size="9.5" fill="#23262B" text-anchor="start" font-weight="normal">generated, ShiftFit</text>
+<path d="M15.4,42.9l5.2,5.2m0,-5.2l-5.2,5.2" stroke="#A34230" stroke-width="1.3"/>
+<text x="28.0" y="49.0" font-size="9.5" fill="#23262B" text-anchor="start" font-weight="normal">generated, top-slice fit</text>
+<line x1="12" y1="59.5" x2="24" y2="59.5" stroke="#0F7266" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+<text x="28.0" y="63.0" font-size="9.5" fill="#23262B" text-anchor="start" font-weight="normal">blocked ray, extended</text>
+<circle cx="14.0" cy="73.5" r="1.5" fill="#B88E6A"/>
+<circle cx="17.2" cy="73.5" r="1.5" fill="#9C8674"/>
+<circle cx="20.4" cy="73.5" r="1.5" fill="#7D7D7F"/>
+<circle cx="23.6" cy="73.5" r="1.5" fill="#5C738B"/>
+<text x="28.0" y="77.0" font-size="9.5" fill="#23262B" text-anchor="start" font-weight="normal">camera points (depth)</text>
+<rect x="318" y="6" width="152" height="82" rx="4" fill="#FFFFFF" stroke="#6B665E" stroke-width="0.9" stroke-dasharray="4 3"/>
+<text x="326.0" y="21.0" font-size="9.5" fill="#6B665E" text-anchor="start" font-weight="normal">camera</text>
+<line x1="360" y1="17.8" x2="376" y2="17.8" stroke="#6B665E" stroke-width="1.1" marker-end="url(#ahm)"/>
+<text x="380.0" y="21.0" font-size="9.5" fill="#6B665E" text-anchor="start" font-weight="normal">LiDAR (ArUco)</text>
+<text x="326.0" y="53.5" font-size="10.5" fill="#23262B" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑝<tspan font-size="7.1" dy="2.1" font-style="normal">L</tspan><tspan dy="-2.1"> </tspan>= 𝑅<tspan font-size="7.1" dy="2.2" font-style="normal">yaw</tspan><tspan dy="-2.2"> </tspan></text>
+<path d="M378,34 h-3 v32 h3 M415,34 h3 v32 h-3" fill="none" stroke="#23262B" stroke-width="1"/>
+<text x="384.0" y="43.5" font-size="9" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">1</text>
+<text x="396.0" y="43.5" font-size="9" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">0</text>
+<text x="408.0" y="43.5" font-size="9" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">0</text>
+<text x="384.0" y="54.0" font-size="9" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">0</text>
+<text x="396.0" y="54.0" font-size="9" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">−1</text>
+<text x="408.0" y="54.0" font-size="9" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">0</text>
+<text x="384.0" y="64.5" font-size="9" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">0</text>
+<text x="396.0" y="64.5" font-size="9" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">0</text>
+<text x="408.0" y="64.5" font-size="9" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">−1</text>
+<text x="421.0" y="53.5" font-size="10.5" fill="#23262B" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">(𝑝<tspan font-size="7.1" dy="2.1" font-style="normal">C</tspan><tspan dy="-2.1"> </tspan>− 𝑡)</text>
+<text x="326.0" y="81.0" font-size="9.3" fill="#6B665E" text-anchor="start" font-weight="normal"><tspan font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑅<tspan font-size="6.5" dy="2" font-style="normal">yaw</tspan><tspan dy="-2"> </tspan></tspan>rotation, <tspan font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑡</tspan> translation</text>
+<line x1="6" y1="237" x2="470" y2="237" stroke="#D8D0C2" stroke-width="1"/>
+<text x="8.0" y="250.0" font-size="9" fill="#6B665E" text-anchor="start" font-weight="normal"><tspan font-weight="bold">1.</tspan> Frame alignment</text>
+<text x="109.8" y="250.0" font-size="9" fill="#6B665E" text-anchor="start" font-weight="normal"><tspan font-weight="bold">2.</tspan> Top-slice fit</text>
+<text x="202.4" y="250.0" font-size="9" fill="#6B665E" text-anchor="start" font-weight="normal"><tspan font-weight="bold">3.</tspan> Predicted face shifts</text>
+<text x="331.5" y="250.0" font-size="9" fill="#6B665E" text-anchor="start" font-weight="normal"><tspan font-weight="bold">4.</tspan> Ray extension &amp; intersection</text>
+</svg>
