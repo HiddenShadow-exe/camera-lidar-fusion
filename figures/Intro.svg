@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="476" height="256" viewBox="0 0 476 256" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="476" height="234" viewBox="0 0 476 234" font-family="Helvetica, Arial, sans-serif">
 <title>Overview: learned face shifts for LiDAR occlusion completion</title>
-<rect width="476" height="256" fill="#FFFFFF"/>
+<rect width="476" height="234" fill="#FFFFFF"/>
 <defs><linearGradient id="depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E39B5B" stop-opacity="0.55"/><stop offset="0.55" stop-color="#988476" stop-opacity="0.2"/><stop offset="1" stop-color="#4C6E91" stop-opacity="0.32"/></linearGradient><linearGradient id="depthbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E39B5B"/><stop offset="1" stop-color="#4C6E91"/></linearGradient><marker id="aht" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0F7266"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5E584F"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B665E"/></marker><marker id="axr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.5" markerHeight="4.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#C8403A"/></marker><marker id="axg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.5" markerHeight="4.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3E9B52"/></marker><marker id="axb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.5" markerHeight="4.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3D6CC4"/></marker><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#6B665E" stroke-width="0.8"/></pattern><clipPath id="scene"><rect x="0" y="0" width="476" height="256"/></clipPath></defs>
 <g clip-path="url(#scene)">
 <polygon points="238.0,46.0 0,214 476.0,214" fill="url(#depth)"/>
@@ -44,8 +44,6 @@
 
 <text x="93.0" y="190.0" font-size="8" fill="#23262B" text-anchor="middle" font-weight="normal">ArUco</text>
 <text x="64.0" y="228.0" font-size="10" fill="#6B665E" text-anchor="middle" font-weight="normal">robot</text>
-<circle cx="22" cy="170" r="6" fill="#FFFFFF" stroke="#23262B" stroke-width="1"/>
-<text x="22.0" y="173.2" font-size="9" fill="#23262B" text-anchor="middle" font-weight="bold">1</text>
 <polygon points="140,146 126,137 126,205 140,214" fill="#CBBC9C" stroke="#A8946E"/>
 <rect x="140" y="146" width="42" height="68" fill="#DDCCAA" stroke="#A8946E"/>
 <polygon points="140,146 182,146 168,137 126,137" fill="#E7DBC4" stroke="#A8946E"/>
@@ -225,10 +223,6 @@
 <text x="296.0" y="208.0" font-size="9" fill="#0F7266" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝛿<tspan font-size="6.8" dy="2" font-style="normal">y+</tspan></text>
 <line x1="258" y1="147" x2="246.5" y2="147" stroke="#5E584F" stroke-width="1.5" marker-end="url(#ahs)"/>
 <text x="255.4" y="144.0" font-size="7.5" fill="#5E584F" text-anchor="start" font-weight="bold" transform="rotate(-90 255.4 144.0)">Loss</text>
-<circle cx="232" cy="152" r="6" fill="#FFFFFF" stroke="#23262B" stroke-width="1"/>
-<text x="232.0" y="155.2" font-size="9" fill="#23262B" text-anchor="middle" font-weight="bold">3</text>
-<circle cx="345" cy="205" r="6" fill="#FFFFFF" stroke="#23262B" stroke-width="1"/>
-<text x="345.0" y="208.2" font-size="9" fill="#23262B" text-anchor="middle" font-weight="bold">2</text>
 <text x="341.0" y="145.0" font-size="9.5" fill="#A34230" text-anchor="start" font-weight="bold">top-slice fit</text>
 <text x="326.0" y="132.0" font-size="9.5" fill="#0F7266" text-anchor="start" font-weight="bold">ShiftFit (ours)</text>
 <text x="242.0" y="130" font-size="9.5" fill="#5E584F" text-anchor="end" font-weight="bold">oracle shift</text>
@@ -259,8 +253,6 @@
 <path d="M274.4,210.7l5.2,5.2m0,-5.2l-5.2,5.2" stroke="#A34230" stroke-width="1.3"/>
 <circle cx="140" cy="177" r="2.6" fill="#23262B"/>
 <circle cx="259" cy="208.5" r="3.2" fill="#FFFFFF" stroke="#0F7266" stroke-width="1.8"/>
-<circle cx="214" cy="205" r="6" fill="#FFFFFF" stroke="#23262B" stroke-width="1"/>
-<text x="214.0" y="208.2" font-size="9" fill="#23262B" text-anchor="middle" font-weight="bold">4</text>
 <rect x="63" y="150" width="9" height="18" rx="2" fill="#2B2F35"/>
 <path d="M72,150 A9,9 0 0 1 72,168 Z" fill="#59626D"/>
 <path d="M72,153.5 A5.5,5.5 0 0 1 72,164.5" fill="none" stroke="#9AA4AE" stroke-opacity="0.55" stroke-width="0.7"/>
@@ -306,9 +298,4 @@
 <text x="408.0" y="64.5" font-size="9" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">−1</text>
 <text x="421.0" y="53.5" font-size="10.5" fill="#23262B" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">(𝑝<tspan font-size="7.1" dy="2.1" font-style="normal">C</tspan><tspan dy="-2.1"> </tspan>− 𝑡)</text>
 <text x="326.0" y="81.0" font-size="9.3" fill="#6B665E" text-anchor="start" font-weight="normal"><tspan font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑅<tspan font-size="6.5" dy="2" font-style="normal">yaw</tspan><tspan dy="-2"> </tspan></tspan>rotation, <tspan font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑡</tspan> translation</text>
-<line x1="6" y1="237" x2="470" y2="237" stroke="#D8D0C2" stroke-width="1"/>
-<text x="8.0" y="250.0" font-size="9" fill="#6B665E" text-anchor="start" font-weight="normal"><tspan font-weight="bold">1.</tspan> Frame alignment</text>
-<text x="109.8" y="250.0" font-size="9" fill="#6B665E" text-anchor="start" font-weight="normal"><tspan font-weight="bold">2.</tspan> Top-slice fit</text>
-<text x="202.4" y="250.0" font-size="9" fill="#6B665E" text-anchor="start" font-weight="normal"><tspan font-weight="bold">3.</tspan> Predicted face shifts</text>
-<text x="331.5" y="250.0" font-size="9" fill="#6B665E" text-anchor="start" font-weight="normal"><tspan font-weight="bold">4.</tspan> Ray extension &amp; intersection</text>
 </svg>
