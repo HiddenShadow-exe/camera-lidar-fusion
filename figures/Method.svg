@@ -3158,9 +3158,9 @@
 <rect x="598.0" y="73.0" width="8.0" height="8.0" rx="0" fill="#0F7266" fill-opacity="0.85"/>
 <text x="609.0" y="80.0" font-size="8" fill="#23262B" text-anchor="start" font-weight="normal">hit</text>
 <rect x="630.0" y="73.0" width="8.0" height="8.0" rx="0" fill="#A34230" fill-opacity="0.85"/>
-<text x="641.0" y="80.0" font-size="8" fill="#23262B" text-anchor="start" font-weight="normal">extra</text>
-<rect x="670.0" y="73.0" width="8.0" height="8.0" rx="0" fill="#FFFFFF" stroke="#5E584F" stroke-width="0.8" stroke-dasharray="2 1.4"/>
-<text x="681.0" y="80.0" font-size="8" fill="#23262B" text-anchor="start" font-weight="normal">missed</text>
+<text x="641.0" y="80.0" font-size="8" fill="#23262B" text-anchor="start" font-weight="normal">false pos.</text>
+<rect x="684.0" y="73.0" width="8.0" height="8.0" rx="0" fill="#FFFFFF" stroke="#5E584F" stroke-width="0.8" stroke-dasharray="2 1.4"/>
+<text x="695.0" y="80.0" font-size="8" fill="#23262B" text-anchor="start" font-weight="normal">missed</text>
 <text x="693.0" y="53.0" font-size="10" fill="#23262B" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑠(𝑐) =</text>
 <text x="758.0" y="46.4" font-size="10" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif"><tspan fill="#0F7266">|𝑃 ∩ 𝑆|</tspan></text>
 <line x1="725.0" y1="50.0" x2="791.0" y2="50.0" stroke="#23262B" stroke-width="0.8"/>
@@ -4269,17 +4269,17 @@
 <line x1="80.0" y1="134.5" x2="80.0" y2="160.0" stroke="#23262B" stroke-width="1.5" marker-end="url(#ak)"/>
 <text x="60.0" y="220.0" font-size="8.2" fill="#23262B" text-anchor="middle" font-weight="normal">camera points</text>
 <text x="60.0" y="230.0" font-size="8.8" fill="#6B665E" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑁 x 3</text>
-<text x="10.0" y="248.0" font-size="8" fill="#6B665E" text-anchor="start" font-weight="normal">LiDAR</text>
-<text x="42.0" y="248.0" font-size="8.6" fill="#23262B" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">(𝑥<tspan font-size="5.8" dy="1.9" font-style="normal">L</tspan><tspan dy="-1.9"> </tspan>, 𝑦<tspan font-size="5.8" dy="1.9" font-style="normal">L</tspan><tspan dy="-1.9"> </tspan>, 𝑧<tspan font-size="5.8" dy="1.9" font-style="normal">L</tspan><tspan dy="-1.9"> </tspan>)</text>
-<text x="10.0" y="261.0" font-size="8" fill="#6B665E" text-anchor="start" font-weight="normal">camera</text>
-<text x="42.0" y="261.0" font-size="8.6" fill="#23262B" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">(𝑥<tspan font-size="5.8" dy="1.9" font-style="normal">C</tspan><tspan dy="-1.9"> </tspan>, 𝑦<tspan font-size="5.8" dy="1.9" font-style="normal">C</tspan><tspan dy="-1.9"> </tspan>, 𝑧<tspan font-size="5.8" dy="1.9" font-style="normal">C</tspan><tspan dy="-1.9"> </tspan>)</text>
-<text x="10.0" y="274.0" font-size="8" fill="#6B665E" text-anchor="start" font-weight="normal">box size</text>
-<text x="42.0" y="274.0" font-size="8.6" fill="#23262B" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">(𝑑<tspan font-size="5.8" dy="1.9" font-style="normal">x</tspan><tspan dy="-1.9"> </tspan>, 𝑑<tspan font-size="5.8" dy="1.9" font-style="normal">y</tspan><tspan dy="-1.9"> </tspan>, 𝑑<tspan font-size="5.8" dy="1.9" font-style="normal">z</tspan><tspan dy="-1.9"> </tspan>)</text>
-<line x1="94.0" y1="245.0" x2="101.45" y2="245.0" stroke="#23262B" stroke-width="0.9"/>
-<line x1="94.0" y1="258.0" x2="101.0" y2="258.0" stroke="#23262B" stroke-width="0.9"/>
-<line x1="94.0" y1="271.0" x2="101.45" y2="271.0" stroke="#23262B" stroke-width="0.9"/>
-<line x1="101.0" y1="245.0" x2="101.0" y2="271.0" stroke="#23262B" stroke-width="0.9"/>
-<line x1="101.0" y1="258.0" x2="120.0" y2="258.0" stroke="#23262B" stroke-width=".9" marker-end="url(#ak)"/>
+<text x="10.0" y="248.0" font-size="7.4" fill="#6B665E" text-anchor="start" font-weight="normal">LiDAR pos.</text>
+<text x="52.0" y="248.0" font-size="7.9" fill="#23262B" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">(𝑥<tspan font-size="5.8" dy="1.9" font-style="normal">L</tspan><tspan dy="-1.9"> </tspan>, 𝑦<tspan font-size="5.8" dy="1.9" font-style="normal">L</tspan><tspan dy="-1.9"> </tspan>, 𝑧<tspan font-size="5.8" dy="1.9" font-style="normal">L</tspan><tspan dy="-1.9"> </tspan>)</text>
+<text x="10.0" y="261.0" font-size="7.4" fill="#6B665E" text-anchor="start" font-weight="normal">camera pos.</text>
+<text x="52.0" y="261.0" font-size="7.9" fill="#23262B" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">(𝑥<tspan font-size="5.8" dy="1.9" font-style="normal">C</tspan><tspan dy="-1.9"> </tspan>, 𝑦<tspan font-size="5.8" dy="1.9" font-style="normal">C</tspan><tspan dy="-1.9"> </tspan>, 𝑧<tspan font-size="5.8" dy="1.9" font-style="normal">C</tspan><tspan dy="-1.9"> </tspan>)</text>
+<text x="10.0" y="274.0" font-size="7.4" fill="#6B665E" text-anchor="start" font-weight="normal">box size</text>
+<text x="52.0" y="274.0" font-size="7.9" fill="#23262B" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">(𝑑<tspan font-size="5.8" dy="1.9" font-style="normal">x</tspan><tspan dy="-1.9"> </tspan>, 𝑑<tspan font-size="5.8" dy="1.9" font-style="normal">y</tspan><tspan dy="-1.9"> </tspan>, 𝑑<tspan font-size="5.8" dy="1.9" font-style="normal">z</tspan><tspan dy="-1.9"> </tspan>)</text>
+<line x1="99.0" y1="245.0" x2="105.45" y2="245.0" stroke="#23262B" stroke-width="0.9"/>
+<line x1="99.0" y1="258.0" x2="105.0" y2="258.0" stroke="#23262B" stroke-width="0.9"/>
+<line x1="99.0" y1="271.0" x2="105.45" y2="271.0" stroke="#23262B" stroke-width="0.9"/>
+<line x1="105.0" y1="245.0" x2="105.0" y2="271.0" stroke="#23262B" stroke-width="0.9"/>
+<line x1="105.0" y1="258.0" x2="120.0" y2="258.0" stroke="#23262B" stroke-width=".9" marker-end="url(#ak)"/>
 <line x1="96.0" y1="190.0" x2="120.0" y2="190.0" stroke="#23262B" stroke-width="1.1" marker-end="url(#ak)"/>
 <rect x="122.0" y="161.0" width="18.0" height="58.0" rx="2.5" fill="#C9D6E2" stroke="#6F8398" stroke-width="0.9"/>
 <text x="133.6" y="190.0" font-size="7.6" fill="#23262B" text-anchor="middle" font-weight="normal" transform="rotate(-90 133.6 190.0)">Linear</text>
@@ -4288,7 +4288,7 @@
 <rect x="164.0" y="161.0" width="18.0" height="58.0" rx="2.5" fill="#F2E2B4" stroke="#C4A24E" stroke-width="0.9"/>
 <text x="175.6" y="190.0" font-size="7.6" fill="#23262B" text-anchor="middle" font-weight="normal" transform="rotate(-90 175.6 190.0)">GELU</text>
 <path d="M122.0,160.0 L122.0,157.0 L182.0,157.0 L182.0,160.0" fill="none" stroke="#6B665E" stroke-width="0.8" stroke-linejoin="round"/>
-<text x="152.0" y="154.5" font-size="8" fill="#6B665E" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">PointNet  x3</text>
+<text x="152.0" y="154.5" font-size="8" fill="#6B665E" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">point-wise MLP  x3</text>
 <rect x="185.0" y="161.0" width="18.0" height="58.0" rx="2.5" fill="#DAD5EA" stroke="#8A7FA8" stroke-width="0.9"/>
 <text x="196.6" y="190.0" font-size="7.6" fill="#23262B" text-anchor="middle" font-weight="normal" transform="rotate(-90 196.6 190.0)">max | mean</text>
 <rect x="122.0" y="250.0" width="34.0" height="16.0" rx="2.5" fill="#C9D6E2" stroke="#6F8398" stroke-width="0.9"/>
@@ -4641,4 +4641,17 @@
 <rect x="654.0" y="258.0" width="160.0" height="34.0" rx="4" fill="#F7F3EC" stroke="#A34230" stroke-width="1.1" stroke-dasharray="3 2"/>
 <text x="664.0" y="272.0" font-size="9" fill="#A34230" text-anchor="start" font-weight="bold">loss</text>
 <text x="738.0" y="281.0" font-size="9.4" fill="#23262B" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">KL( 𝑞 ‖ 𝑃<tspan font-size="6.1" dy="2.0" font-style="normal">x</tspan><tspan dy="-2.0"> </tspan>𝑃<tspan font-size="6.1" dy="2.0" font-style="normal">y</tspan><tspan dy="-2.0"> </tspan>𝑃<tspan font-size="6.1" dy="2.0" font-style="normal">z</tspan><tspan dy="-2.0"> </tspan> )</text>
+<!-- box side lengths d_x, d_y, d_z -->
+<line x1="180.2" y1="80.7" x2="207.6" y2="95.0" stroke="#C8403A" stroke-width="1" />
+<line x1="181.4" y1="78.4" x2="179.0" y2="83.1" stroke="#C8403A" stroke-width="1"/>
+<line x1="208.8" y1="92.7" x2="206.4" y2="97.4" stroke="#C8403A" stroke-width="1"/>
+<text x="190.6" y="95.6" font-size="9" fill="#C8403A" text-anchor="middle" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑑<tspan font-size="6.1" dy="2.0" font-style="normal">x</tspan></text>
+<line x1="179.1" y1="52.7" x2="193.3" y2="39.9" stroke="#3E9B52" stroke-width="1" />
+<line x1="180.9" y1="54.6" x2="177.4" y2="50.8" stroke="#3E9B52" stroke-width="1"/>
+<line x1="195.1" y1="41.8" x2="191.6" y2="38.0" stroke="#3E9B52" stroke-width="1"/>
+<text x="181.6" y="43.6" font-size="9" fill="#3E9B52" text-anchor="end" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑑<tspan font-size="6.1" dy="2.0" font-style="normal">y</tspan></text>
+<line x1="228.9" y1="75.7" x2="228.9" y2="55.8" stroke="#3D6CC4" stroke-width="1" />
+<line x1="226.3" y1="75.7" x2="231.5" y2="75.7" stroke="#3D6CC4" stroke-width="1"/>
+<line x1="226.3" y1="55.8" x2="231.5" y2="55.8" stroke="#3D6CC4" stroke-width="1"/>
+<text x="231.0" y="68.4" font-size="9" fill="#3D6CC4" text-anchor="start" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">𝑑<tspan font-size="6.1" dy="2.0" font-style="normal">z</tspan></text>
 </svg>
