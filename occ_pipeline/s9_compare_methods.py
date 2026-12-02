@@ -372,25 +372,23 @@ def main():
     haus_lines = [(vcm, "1 voxel"), (2 * vcm, "2 voxels")]
 
     fig = plt.figure(figsize=(16, 5.9), constrained_layout=True)
-    gs = fig.add_gridspec(2, 3, width_ratios=[1.45, 1, 1], height_ratios=[1, 0.17])
+    gs = fig.add_gridspec(2, 3, width_ratios=[1.45, 1, 1], height_ratios=[1, 0.2])
     ax_a, ax_b, ax_c = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[0, 2])
-    ax_l = fig.add_subplot(gs[1, :])
+    ax_l1, ax_l2 = fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1:3])
     p_f1(ax_a, "a", legend=False)
     p_stack(ax_b, "pg", "Precision side: regenerated → GT", "b")
     p_stack(ax_c, "gp", "Recall side: hidden GT → regenerated", "c")
-    ax_l.axis("off")                                                    # legend rows below the charts (the summary table goes to LaTeX, see below)
-    mleg = [Patch(facecolor="none", edgecolor="none", label="Methods (a–c):")]
+    mleg = []
     for k in order:
         ph = Patch(facecolor=col(k), label=name(k))
         if STYLE[k][3]:
             ph.set_hatch(STYLE[k][3]); ph.set_edgecolor("#9a9a9a")
         mleg.append(ph)
-    cleg = [Patch(facecolor="none", edgecolor="none", label="Nearest voxel in the other set (b, c):")] + leg
-    l1 = ax_l.legend(handles=mleg, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=len(mleg), fontsize=11, frameon=False,
-                     handlelength=1.5, handleheight=1.1, columnspacing=1.6, handletextpad=0.6)
-    ax_l.add_artist(l1)
-    ax_l.legend(handles=cleg, loc="upper center", bbox_to_anchor=(0.5, 0.48), ncol=len(cleg), fontsize=11, frameon=False,
-                handlelength=1.5, handleheight=1.1, columnspacing=1.6, handletextpad=0.6)
+    for ax_l, handles, ncol in ((ax_l1, mleg, 3 if len(mleg) > 3 else len(mleg)), (ax_l2, leg, len(leg))):      # one framed legend under (a), one under (b, c)
+        ax_l.set_axis_off()
+        ax_l.legend(handles=handles, loc="center", bbox_to_anchor=(0.5, 0.5), ncol=ncol, fontsize=11, frameon=False,
+                    handlelength=1.5, handleheight=1.1, columnspacing=1.8, handletextpad=0.6, labelspacing=0.5)
+        ax_l.add_patch(plt.Rectangle((0, 0), 1, 1, transform=ax_l.transAxes, fill=False, edgecolor="#6B665E", lw=0.9, clip_on=False))
     fig.savefig(out / "figure_methods_compact.png", dpi=a.dpi, bbox_inches="tight")
     fig.savefig(out / "figure_methods_compact.pdf", bbox_inches="tight")
     fig.savefig(out / "figure_methods_compact.svg", bbox_inches="tight")
