@@ -4296,7 +4296,7 @@
 <rect x="159.0" y="250.0" width="34.0" height="16.0" rx="2.5" fill="#F2E2B4" stroke="#C4A24E" stroke-width="0.9"/>
 <text x="176.0" y="260.6" font-size="7.6" fill="#23262B" text-anchor="middle" font-weight="normal">GELU</text>
 <path d="M122.0,249.0 L122.0,246.0 L193.0,246.0 L193.0,249.0" fill="none" stroke="#6B665E" stroke-width="0.8" stroke-linejoin="round"/>
-<text x="157.5" y="243.5" font-size="8" fill="#6B665E" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">x2</text>
+<text x="157.5" y="243.5" font-size="8" fill="#6B665E" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">context MLP x2</text>
 <rect x="217.0" y="168.0" width="14.0" height="104.0" rx="2.5" fill="#E4E0D8" stroke="#8C857A" stroke-width="0.9"/>
 <text x="226.6" y="220.0" font-size="7.6" fill="#23262B" text-anchor="middle" font-weight="normal" transform="rotate(-90 226.6 220.0)">concat</text>
 <line x1="203.45" y1="190.0" x2="214.5" y2="190.0" stroke="#23262B" stroke-width="1.1" marker-end="url(#ak)"/>
@@ -4309,7 +4309,7 @@
 <rect x="287.0" y="160.0" width="18.0" height="120.0" rx="2.5" fill="#E7E3DB" stroke="#8C857A" stroke-width="0.9"/>
 <text x="298.6" y="220.0" font-size="7.6" fill="#23262B" text-anchor="middle" font-weight="normal" transform="rotate(-90 298.6 220.0)">Dropout</text>
 <path d="M245.0,159.0 L245.0,156.0 L305.0,156.0 L305.0,159.0" fill="none" stroke="#6B665E" stroke-width="0.8" stroke-linejoin="round"/>
-<text x="275.0" y="153.5" font-size="8" fill="#6B665E" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">x2</text>
+<text x="275.0" y="153.5" font-size="8" fill="#6B665E" text-anchor="middle" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">trunk MLP x2</text>
 <path d="M306.0,220.0 L315.0,220.0 L315.0,170.0 L323.5,170.0" fill="none" stroke="#23262B" stroke-width="1.0" stroke-linejoin="round" marker-end="url(#ak)"/>
 <rect x="326.0" y="158.0" width="30.0" height="24.0" rx="2.5" fill="#C9D6E2" stroke="#6F8398" stroke-width="0.9"/>
 <text x="341.0" y="172.4" font-size="7.0" fill="#23262B" text-anchor="middle" font-weight="normal">Linear</text>
