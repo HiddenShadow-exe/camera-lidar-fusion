@@ -3004,12 +3004,14 @@
 <circle cx="212.3" cy="98.1" r="0.95" fill="#2B6FB0" fill-opacity="0.45"/>
 <circle cx="209.8" cy="99.9" r="0.95" fill="#2A6FB0" fill-opacity="0.45"/>
 <circle cx="212.2" cy="100.8" r="0.95" fill="#2F6FAC" fill-opacity="0.45"/>
+<text x="210" y="44" font-size="9.0" fill="#A34230" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">B<tspan font-size="6.1" dy="2.0" font-style="normal">0</tspan><tspan dy="-2.0"> </tspan></text>
 <polygon points="182.5,56.4 209.9,69.8 223.4,55.8 196.7,43.6" fill="none" stroke="#A34230" stroke-width="1.3" stroke-dasharray="4 2.5" stroke-linejoin="round"/>
 <polygon points="209.9,90.6 223.4,75.7 223.4,55.8 209.9,69.8" fill="none" stroke="#A34230" stroke-width="1.3" stroke-dasharray="4 2.5" stroke-linejoin="round"/>
 <polygon points="182.5,76.3 209.9,90.6 209.9,69.8 182.5,56.4" fill="none" stroke="#A34230" stroke-width="1.3" stroke-dasharray="4 2.5" stroke-linejoin="round"/>
 <text x="206.0" y="120.0" font-size="8.2" fill="#23262B" text-anchor="middle" font-weight="normal">box to the floor</text>
 <line x1="76.0" y1="68.0" x2="92.0" y2="68.0" stroke="#23262B" stroke-width="1.3" marker-end="url(#ak)"/>
 <line x1="157.0" y1="68.0" x2="172.0" y2="68.0" stroke="#23262B" stroke-width="1.3" marker-end="url(#ak)"/>
+<text x="300" y="48" font-size="9.0" fill="#0D645A" text-anchor="start" font-weight="normal" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', serif">B<tspan font-size="6.1" dy="2.0" font-style="normal">c</tspan><tspan dy="-2.0"> </tspan></text>
 <polygon points="311.2,79.3 359.6,96.1 359.6,62.4 311.2,48.2" fill="#0D645A" fill-opacity="0.08" stroke="#0F7266" stroke-width="1.0" stroke-opacity="0.45" stroke-linejoin="round"/>
 <polygon points="359.6,96.1 387.0,77.9 387.0,47.1 359.6,62.4" fill="#0F7266" fill-opacity="0.08" stroke="#0F7266" stroke-width="1.0" stroke-opacity="0.45" stroke-linejoin="round"/>
 <polygon points="311.2,48.2 359.6,62.4 387.0,47.1 340.4,35.2" fill="#63A39C" fill-opacity="0.08" stroke="#0F7266" stroke-width="1.0" stroke-opacity="0.45" stroke-linejoin="round"/>
